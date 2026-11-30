@@ -1,11 +1,11 @@
 {
-  "name": "markdown-inline-editor-vscode",
-  "displayName": "Markdown Inline Editor",
+  "name": "markdown-inline-editor",
+  "displayName": "Markdown Inline Editor (local)",
   "version": "1.24.2",
   "description": "WYSIWYG inline markdown editor - hide syntax, focus on content",
   "license": "MIT",
   "author": "SeardnaSchmid",
-  "publisher": "CodeSmith",
+  "publisher": "urim",
   "private": true,
   "icon": "assets/icon.png",
   "repository": {
@@ -397,6 +397,7 @@
     "validate": "npm run lint:docs && npm test && npm run build",
     "compile:e2e": "tsc -p tsconfig.e2e.json",
     "release": "node scripts/release.js",
+    "install:local": "bash scripts/install-local.sh",
     "prepublishOnly": "npm run clean && npm run build"
   },
   "overrides": {
