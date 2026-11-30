@@ -38,6 +38,7 @@ import {
   TableSeparatorDashDecorationType,
   TableRuleDecorationType,
   TableCellDecorationType,
+  type HeadingLevel,
 } from '../decorations';
 import type { DecorationType } from '../parser';
 
@@ -51,6 +52,7 @@ type RegistryOptions = {
   getHeading4Color?: () => string | undefined;
   getHeading5Color?: () => string | undefined;
   getHeading6Color?: () => string | undefined;
+  getHeadingSizePercent?: (level: HeadingLevel) => number | undefined;
   getLinkColor?: () => string | undefined;
   getLinkShowEmoji?: () => boolean;
   getListMarkerColor?: () => string | undefined;
@@ -125,12 +127,12 @@ export class DecorationTypeRegistry {
     this.codeBlockLanguageDecorationType = CodeBlockLanguageDecorationType(this.options.getCodeBlockLanguageOpacity());
     this.selectionOverlayDecorationType = SelectionOverlayDecorationType();
     this.headingDecorationType = HeadingDecorationType();
-    this.heading1DecorationType = Heading1DecorationType(this.options.getHeading1Color?.());
-    this.heading2DecorationType = Heading2DecorationType(this.options.getHeading2Color?.());
-    this.heading3DecorationType = Heading3DecorationType(this.options.getHeading3Color?.());
-    this.heading4DecorationType = Heading4DecorationType(this.options.getHeading4Color?.());
-    this.heading5DecorationType = Heading5DecorationType(this.options.getHeading5Color?.());
-    this.heading6DecorationType = Heading6DecorationType(this.options.getHeading6Color?.());
+    this.heading1DecorationType = this.createHeading1();
+    this.heading2DecorationType = this.createHeading2();
+    this.heading3DecorationType = this.createHeading3();
+    this.heading4DecorationType = this.createHeading4();
+    this.heading5DecorationType = this.createHeading5();
+    this.heading6DecorationType = this.createHeading6();
     this.linkDecorationType = LinkDecorationType(
       this.options.getLinkColor?.(),
       this.options.getLinkShowEmoji?.() ?? false,
@@ -227,12 +229,7 @@ export class DecorationTypeRegistry {
    * Call when config (markdownInlineEditor.colors) or active color theme changes.
    */
   recreateColorDependentTypes(): void {
-    this.recreateDecorationType(this.heading1DecorationType, () => Heading1DecorationType(this.options.getHeading1Color?.()), (t) => { this.heading1DecorationType = t; }, 'heading1');
-    this.recreateDecorationType(this.heading2DecorationType, () => Heading2DecorationType(this.options.getHeading2Color?.()), (t) => { this.heading2DecorationType = t; }, 'heading2');
-    this.recreateDecorationType(this.heading3DecorationType, () => Heading3DecorationType(this.options.getHeading3Color?.()), (t) => { this.heading3DecorationType = t; }, 'heading3');
-    this.recreateDecorationType(this.heading4DecorationType, () => Heading4DecorationType(this.options.getHeading4Color?.()), (t) => { this.heading4DecorationType = t; }, 'heading4');
-    this.recreateDecorationType(this.heading5DecorationType, () => Heading5DecorationType(this.options.getHeading5Color?.()), (t) => { this.heading5DecorationType = t; }, 'heading5');
-    this.recreateDecorationType(this.heading6DecorationType, () => Heading6DecorationType(this.options.getHeading6Color?.()), (t) => { this.heading6DecorationType = t; }, 'heading6');
+    this.recreateHeadingDecorationTypes();
     this.recreateDecorationType(
       this.linkDecorationType,
       () => LinkDecorationType(this.options.getLinkColor?.(), this.options.getLinkShowEmoji?.() ?? false),
@@ -258,6 +255,19 @@ export class DecorationTypeRegistry {
       (t) => { this.highlightDecorationType = t; },
       'highlight',
     );
+  }
+
+  /**
+   * Recreates the H1–H6 decoration types. Call when heading colors, heading sizes
+   * (markdownInlineEditor.headings) or the active color theme change.
+   */
+  recreateHeadingDecorationTypes(): void {
+    this.recreateDecorationType(this.heading1DecorationType, () => this.createHeading1(), (t) => { this.heading1DecorationType = t; }, 'heading1');
+    this.recreateDecorationType(this.heading2DecorationType, () => this.createHeading2(), (t) => { this.heading2DecorationType = t; }, 'heading2');
+    this.recreateDecorationType(this.heading3DecorationType, () => this.createHeading3(), (t) => { this.heading3DecorationType = t; }, 'heading3');
+    this.recreateDecorationType(this.heading4DecorationType, () => this.createHeading4(), (t) => { this.heading4DecorationType = t; }, 'heading4');
+    this.recreateDecorationType(this.heading5DecorationType, () => this.createHeading5(), (t) => { this.heading5DecorationType = t; }, 'heading5');
+    this.recreateDecorationType(this.heading6DecorationType, () => this.createHeading6(), (t) => { this.heading6DecorationType = t; }, 'heading6');
   }
 
   recreateGhostFaintDecorationType(): void {
@@ -290,6 +300,25 @@ export class DecorationTypeRegistry {
       decorationType.dispose();
     }
     this.ghostFaintDecorationType.dispose();
+  }
+
+  private createHeading1(): TextEditorDecorationType {
+    return Heading1DecorationType(this.options.getHeading1Color?.(), this.options.getHeadingSizePercent?.(1));
+  }
+  private createHeading2(): TextEditorDecorationType {
+    return Heading2DecorationType(this.options.getHeading2Color?.(), this.options.getHeadingSizePercent?.(2));
+  }
+  private createHeading3(): TextEditorDecorationType {
+    return Heading3DecorationType(this.options.getHeading3Color?.(), this.options.getHeadingSizePercent?.(3));
+  }
+  private createHeading4(): TextEditorDecorationType {
+    return Heading4DecorationType(this.options.getHeading4Color?.(), this.options.getHeadingSizePercent?.(4));
+  }
+  private createHeading5(): TextEditorDecorationType {
+    return Heading5DecorationType(this.options.getHeading5Color?.(), this.options.getHeadingSizePercent?.(5));
+  }
+  private createHeading6(): TextEditorDecorationType {
+    return Heading6DecorationType(this.options.getHeading6Color?.(), this.options.getHeadingSizePercent?.(6));
   }
 
   private recreateDecorationType(

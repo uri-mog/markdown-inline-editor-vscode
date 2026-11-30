@@ -104,6 +104,7 @@ export class Decorator {
       getHeading4Color: () => config.colors.heading4(),
       getHeading5Color: () => config.colors.heading5(),
       getHeading6Color: () => config.colors.heading6(),
+      getHeadingSizePercent: (level) => config.headings.sizePercent(level),
       getLinkColor: () => config.colors.link(),
       getLinkShowEmoji: () => config.links.showEmoji(),
       getListMarkerColor: () => config.colors.listMarker(),
@@ -668,6 +669,17 @@ export class Decorator {
    */
   recreateColorDependentTypes(): void {
     this.decorationTypes.recreateColorDependentTypes();
+    if (this.activeEditor && this.isMarkdownDocument()) {
+      this.updateDecorationsForSelection();
+    }
+  }
+
+  /**
+   * Recreates the H1–H6 decoration types.
+   * Called when markdownInlineEditor.headings changes.
+   */
+  recreateHeadingDecorationTypes(): void {
+    this.decorationTypes.recreateHeadingDecorationTypes();
     if (this.activeEditor && this.isMarkdownDocument()) {
       this.updateDecorationsForSelection();
     }

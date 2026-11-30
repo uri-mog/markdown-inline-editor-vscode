@@ -219,6 +219,54 @@
           "description": "Enable performance metric logging",
           "markdownDescription": "Write parse and decoration timing metrics to the `Markdown Inline Editor` output channel."
         },
+        "markdownInlineEditor.headings.heading1.sizePercent": {
+          "type": "number",
+          "default": 180,
+          "minimum": 50,
+          "maximum": 300,
+          "description": "Font size of level-1 headings, in percent of the editor font size",
+          "markdownDescription": "Font size of level-1 headings, in percent of the editor font size (50–300). Large values may clip, because the editor keeps a fixed line height."
+        },
+        "markdownInlineEditor.headings.heading2.sizePercent": {
+          "type": "number",
+          "default": 140,
+          "minimum": 50,
+          "maximum": 300,
+          "description": "Font size of level-2 headings, in percent of the editor font size",
+          "markdownDescription": "Font size of level-2 headings, in percent of the editor font size (50–300)."
+        },
+        "markdownInlineEditor.headings.heading3.sizePercent": {
+          "type": "number",
+          "default": 120,
+          "minimum": 50,
+          "maximum": 300,
+          "description": "Font size of level-3 headings, in percent of the editor font size",
+          "markdownDescription": "Font size of level-3 headings, in percent of the editor font size (50–300)."
+        },
+        "markdownInlineEditor.headings.heading4.sizePercent": {
+          "type": "number",
+          "default": 110,
+          "minimum": 50,
+          "maximum": 300,
+          "description": "Font size of level-4 headings, in percent of the editor font size",
+          "markdownDescription": "Font size of level-4 headings, in percent of the editor font size (50–300)."
+        },
+        "markdownInlineEditor.headings.heading5.sizePercent": {
+          "type": "number",
+          "default": 100,
+          "minimum": 50,
+          "maximum": 300,
+          "description": "Font size of level-5 headings, in percent of the editor font size",
+          "markdownDescription": "Font size of level-5 headings, in percent of the editor font size (50–300)."
+        },
+        "markdownInlineEditor.headings.heading6.sizePercent": {
+          "type": "number",
+          "default": 90,
+          "minimum": 50,
+          "maximum": 300,
+          "description": "Font size of level-6 headings, in percent of the editor font size",
+          "markdownDescription": "Font size of level-6 headings, in percent of the editor font size (50–300)."
+        },
         "markdownInlineEditor.colors.heading1": {
           "type": "string",
           "description": "Hex color for level-1 headings",

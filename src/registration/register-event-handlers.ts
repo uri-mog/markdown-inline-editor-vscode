@@ -62,6 +62,10 @@ export function registerEventHandlers(
         decorator.recreateColorDependentTypes();
       }
 
+      if (event.affectsConfiguration('markdownInlineEditor.headings')) {
+        decorator.recreateHeadingDecorationTypes();
+      }
+
       if (event.affectsConfiguration('markdownInlineEditor.highlight.enabled')) {
         decorator.clearCache();
         decorator.updateDecorationsForSelection();

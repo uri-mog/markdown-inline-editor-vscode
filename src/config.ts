@@ -137,6 +137,19 @@ export const config = {
         .get<boolean>('tables.rowSeparators', true);
     },
   },
+  headings: {
+    /**
+     * Font size of a heading level as a percentage of the editor font size, clamped to 50–300.
+     * Undefined when the setting is missing or not a number, so the built-in default applies.
+     */
+    sizePercent(level: 1 | 2 | 3 | 4 | 5 | 6): number | undefined {
+      const value = vscode.workspace
+        .getConfiguration(SECTION)
+        .get<number>(`headings.heading${level}.sizePercent`);
+      if (typeof value !== 'number' || !Number.isFinite(value)) return undefined;
+      return Math.min(300, Math.max(50, value));
+    },
+  },
   mentions: {
     /** If set, overrides GitHub context: true = force links on, false = force off. Unset = use git remote auto-detect. */
     linksEnabled(): boolean | undefined {

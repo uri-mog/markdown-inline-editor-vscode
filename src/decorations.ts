@@ -325,29 +325,33 @@ export function HeadingDecorationType() {
   });
 }
 
+export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
+
 /**
- * Heading decoration configuration
+ * Heading decoration configuration. `sizePercent` is the built-in default; the
+ * `markdownInlineEditor.headings.headingN.sizePercent` settings override it.
  */
-const HEADING_CONFIG = [
-  { size: '180%', bold: true },  // H1: Distinct, but not overwhelming
-  { size: '140%', bold: true },  // H2: Clearly a subsection
-  { size: '120%', bold: true },  // H3: Just above body text
-  { size: '110%', bold: false }, // H4: Subtle bump
-  { size: '100%', bold: false }, // H5: Same size, usually distinct by color/bold
-  { size: '90%', bold: false }, // H6: Slightly diminished
-];
+export const HEADING_CONFIG: Readonly<Record<HeadingLevel, { sizePercent: number; bold: boolean }>> = {
+  1: { sizePercent: 180, bold: true },  // H1: Distinct, but not overwhelming
+  2: { sizePercent: 140, bold: true },  // H2: Clearly a subsection
+  3: { sizePercent: 120, bold: true },  // H3: Just above body text
+  4: { sizePercent: 110, bold: false }, // H4: Subtle bump
+  5: { sizePercent: 100, bold: false }, // H5: Same size, usually distinct by color/bold
+  6: { sizePercent: 90, bold: false },  // H6: Slightly diminished
+};
 /**
  * Creates a heading decoration type with the specified level.
  *
- * @param {number} level - Heading level (1-6)
+ * @param {HeadingLevel} level - Heading level (1-6)
  * @param {string | ThemeColor | undefined} color - Optional hex or theme color. When **undefined** (empty extension setting = theme default), the decoration **omits** `color` so the editor keeps syntax-highlighted markdown heading colors for the active theme. When set, that color overrides the token foreground for the decorated range.
+ * @param {number | undefined} sizePercent - Font size as a percentage of the editor font size; when undefined uses the level's default from `HEADING_CONFIG`
  * @returns {vscode.TextEditorDecorationType} A decoration type for the heading level
  */
-function createHeadingDecoration(level: number, color?: string | ThemeColor) {
-  const config = HEADING_CONFIG[level - 1];
+function createHeadingDecoration(level: HeadingLevel, color?: string | ThemeColor, sizePercent?: number) {
+  const config = HEADING_CONFIG[level];
   if (!config) throw new Error(`Invalid heading level: ${level}`);
   const options: Record<string, unknown> = {
-    textDecoration: `none; font-size: ${config.size};`,
+    textDecoration: `none; font-size: ${sizePercent ?? config.sizePercent}%;`,
     ...(config.bold ? { fontWeight: 'bold' } : {}),
   };
   if (color !== undefined) {
@@ -357,28 +361,28 @@ function createHeadingDecoration(level: number, color?: string | ThemeColor) {
 }
 
 /** @param color - When undefined (empty setting), omit `color` so theme markdown heading syntax colors apply. */
-export function Heading1DecorationType(color?: string | ThemeColor) {
-  return createHeadingDecoration(1, color);
+export function Heading1DecorationType(color?: string | ThemeColor, sizePercent?: number) {
+  return createHeadingDecoration(1, color, sizePercent);
 }
 /** @param color - When undefined (empty setting), omit `color` so theme markdown heading syntax colors apply. */
-export function Heading2DecorationType(color?: string | ThemeColor) {
-  return createHeadingDecoration(2, color);
+export function Heading2DecorationType(color?: string | ThemeColor, sizePercent?: number) {
+  return createHeadingDecoration(2, color, sizePercent);
 }
 /** @param color - When undefined (empty setting), omit `color` so theme markdown heading syntax colors apply. */
-export function Heading3DecorationType(color?: string | ThemeColor) {
-  return createHeadingDecoration(3, color);
+export function Heading3DecorationType(color?: string | ThemeColor, sizePercent?: number) {
+  return createHeadingDecoration(3, color, sizePercent);
 }
 /** @param color - When undefined (empty setting), omit `color` so theme markdown heading syntax colors apply. */
-export function Heading4DecorationType(color?: string | ThemeColor) {
-  return createHeadingDecoration(4, color);
+export function Heading4DecorationType(color?: string | ThemeColor, sizePercent?: number) {
+  return createHeadingDecoration(4, color, sizePercent);
 }
 /** @param color - When undefined (empty setting), omit `color` so theme markdown heading syntax colors apply. */
-export function Heading5DecorationType(color?: string | ThemeColor) {
-  return createHeadingDecoration(5, color);
+export function Heading5DecorationType(color?: string | ThemeColor, sizePercent?: number) {
+  return createHeadingDecoration(5, color, sizePercent);
 }
 /** @param color - When undefined (empty setting), omit `color` so theme markdown heading syntax colors apply. */
-export function Heading6DecorationType(color?: string | ThemeColor) {
-  return createHeadingDecoration(6, color);
+export function Heading6DecorationType(color?: string | ThemeColor, sizePercent?: number) {
+  return createHeadingDecoration(6, color, sizePercent);
 }
 
 /**
